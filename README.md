@@ -94,6 +94,29 @@ workers and queue depths, broker credentials masked in every response.
 </tr>
 </table>
 
+### cancer research
+
+Fixes in the open-source tools cancer researchers and clinicians use to interpret tumor variants: [CIViC](https://civicdb.org) (Griffith Lab, WashU), [cBioPortal](https://www.cbioportal.org) and GA4GH's variant representation library.
+
+| project | PR | status | bug |
+|---|---|---|---|
+| CIViC | [#1585](https://github.com/griffithlab/civic-v2/pull/1585) | merged | `when 200 \|\| 201` evaluated to `200`, so any other 2xx from an upstream API returned `nil` |
+| CIViC | [#1586](https://github.com/griffithlab/civic-v2/pull/1586) | merged | allele registry credentials were interpolated unquoted into a shell command; the script now runs without a shell |
+| CIViC | [#1573](https://github.com/griffithlab/civic-v2/pull/1573) | merged | a validation failure in `submitVariantGroup` crashed on an undefined constant, and the duplicate-name check was wrong |
+| CIViC | [#1593](https://github.com/griffithlab/civic-v2/pull/1593) | merged | browse tables started an endless timer when paging reached the last page |
+| CIViC | [#1576](https://github.com/griffithlab/civic-v2/pull/1576) | merged | revision permalinks opened the wrong revision set |
+| CIViC | [#1575](https://github.com/griffithlab/civic-v2/pull/1575) | merged | posted comments lost their paragraph spacing |
+| CIViC | [#1574](https://github.com/griffithlab/civic-v2/pull/1574) | merged | table header select filters overflowed their column |
+| CIViC | [#1587](https://github.com/griffithlab/civic-v2/pull/1587) | merged | upgraded graphql-ruby from 2.2.17 to 2.6.15 |
+| CIViC | [#1588](https://github.com/griffithlab/civic-v2/pull/1588) | merged | aligned all `@angular` framework packages on 20.3.35 |
+| CIViC | [#1589](https://github.com/griffithlab/civic-v2/pull/1589) | merged | pinned third-party GitHub Actions to commit SHAs |
+| cBioPortal | [#12513](https://github.com/cBioPortal/cbioportal/pull/12513) | merged | `User.equals()` compared email and name by reference |
+| cBioPortal frontend | [#5834](https://github.com/cBioPortal/cbioportal-frontend/pull/5834) | merged | the "open in Jupyter" flow accepted a ready message from any window and posted the user's oncoprinter data with target `*` |
+| cBioPortal frontend | [#5836](https://github.com/cBioPortal/cbioportal-frontend/pull/5836) | open | the two-sided Fisher p-value changed when the two groups were swapped (now uses R's `fisher.test` tolerance) |
+| cBioPortal frontend | [#5835](https://github.com/cBioPortal/cbioportal-frontend/pull/5835) | open | removed dead GenomeSpace upload helpers that accepted messages from any origin |
+| cBioPortal | [#12533](https://github.com/cBioPortal/cbioportal/issues/12533) | issue | CIViC annotations never show for amplifications and deep deletions in the patient view CNA table |
+| GA4GH vrs-python | [#704](https://github.com/ga4gh/vrs-python/pull/704) | open | an allele's computed id changed after `ga4gh_enref`, because referenced objects were serialized by CURIE instead of digest |
+
 ### open source
 
 Each one a root-caused bug with a regression test.
@@ -105,9 +128,6 @@ Each one a root-caused bug with a regression test.
 | go-vast-client (VAST Data) | [#99](https://github.com/vast-data/go-vast-client/pull/99), [#100](https://github.com/vast-data/go-vast-client/pull/100) | `KeyLocker` let two goroutines hold the same key, breaking the Terraform provider's locking around S3 policy attachments; status-code helpers panicked on wrapped API errors |
 | sentry-python | [#8302](https://github.com/getsentry/sentry-python/pull/8302) | whitespace around `=` in incoming W3C baggage made the SDK ignore the upstream `sample_rand`, breaking consistent trace sampling |
 | python-ulid | [#71](https://github.com/mdomke/python-ulid/pull/71) | `from_datetime` and `from_timestamp` could land one millisecond early |
-| CIViC (Griffith Lab) | [#1573](https://github.com/griffithlab/civic-v2/pull/1573), [#1574](https://github.com/griffithlab/civic-v2/pull/1574), [#1575](https://github.com/griffithlab/civic-v2/pull/1575), [#1576](https://github.com/griffithlab/civic-v2/pull/1576), [#1585](https://github.com/griffithlab/civic-v2/pull/1585), [#1586](https://github.com/griffithlab/civic-v2/pull/1586), [#1587](https://github.com/griffithlab/civic-v2/pull/1587), [#1588](https://github.com/griffithlab/civic-v2/pull/1588), [#1589](https://github.com/griffithlab/civic-v2/pull/1589), [#1593](https://github.com/griffithlab/civic-v2/pull/1593) | `when 200 \|\| 201` evaluated to `200`, so other 2xx responses returned `nil`; registry credentials were interpolated unquoted into a shell command; `submitVariantGroup` crashed on an undefined constant; browse tables started an endless timer on the last page; plus graphql-ruby and Angular upgrades and Actions pinned to commit SHAs |
-| cbioportal | [#12513](https://github.com/cBioPortal/cbioportal/pull/12513) | `User.equals()` compared email and name by reference |
-| cbioportal-frontend | [#5834](https://github.com/cBioPortal/cbioportal-frontend/pull/5834) | the "open in Jupyter" flow accepted a ready message from any window and posted study data with target `*` |
 | influxdb-client-python | [#734](https://github.com/influxdata/influxdb-client-python/pull/734) | the DataFrame timestamp column was found with a substring check, so any field whose name was part of it was dropped as the timestamp |
 | pluggy (pytest) | [#844](https://github.com/pytest-dev/pluggy/pull/844) | a `staticmethod` hook implementation lost its first parameter when it was named `self` or `cls` |
 | prefect | [#23436](https://github.com/PrefectHQ/prefect/pull/23436) | `RRuleSchedule` RDATE and EXDATE values shifted timezone |
@@ -127,7 +147,6 @@ Each one a root-caused bug with a regression test.
 | vast-exporter (VAST Data) | [#14](https://github.com/vast-data/vast-exporter/pull/14) | metric families were dropped by collection races and crashes |
 | vast-csi (VAST Data) | [#28](https://github.com/vast-data/vast-csi/pull/28) | `strip("tcp://")` also ate characters of the host, so `csi-controller` became `si-controller` |
 | vastpy (VAST Data) | [#26](https://github.com/vast-data/vastpy/pull/26) | the CLI printed multi-line table cells bottom to top |
-| cbioportal-frontend | [#5836](https://github.com/cBioPortal/cbioportal-frontend/pull/5836) | the two-sided Fisher p-value changed with group order |
 | pytest | [#15310](https://github.com/pytest-dev/pytest/pull/15310) | the mapping assertion diff crashed when `keys()` returned a list |
 | pytest-cov | [#772](https://github.com/pytest-dev/pytest-cov/pull/772) | `--cov-precision` was not passed to the markdown and html reports |
 | kombu | [#2818](https://github.com/celery/kombu/pull/2818) | the filesystem transport consumed messages out of publish order |
