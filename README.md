@@ -94,79 +94,27 @@ workers and queue depths, broker credentials masked in every response.
 </tr>
 </table>
 
-### cancer research
-
-Fixes in the open-source tools cancer researchers and clinicians use to interpret tumor variants: [CIViC](https://civicdb.org) (Griffith Lab, WashU), [cBioPortal](https://www.cbioportal.org) and GA4GH's variant representation library.
-
-| project | PR | status | bug |
-|---|---|---|---|
-| CIViC | [#1585](https://github.com/griffithlab/civic-v2/pull/1585) | merged | `when 200 \|\| 201` evaluated to `200`, so any other 2xx from an upstream API returned `nil` |
-| CIViC | [#1586](https://github.com/griffithlab/civic-v2/pull/1586) | merged | allele registry credentials were interpolated unquoted into a shell command; the script now runs without a shell |
-| CIViC | [#1573](https://github.com/griffithlab/civic-v2/pull/1573) | merged | a validation failure in `submitVariantGroup` crashed on an undefined constant, and the duplicate-name check was wrong |
-| CIViC | [#1593](https://github.com/griffithlab/civic-v2/pull/1593) | merged | browse tables started an endless timer when paging reached the last page |
-| CIViC | [#1576](https://github.com/griffithlab/civic-v2/pull/1576) | merged | revision permalinks opened the wrong revision set |
-| CIViC | [#1575](https://github.com/griffithlab/civic-v2/pull/1575) | merged | posted comments lost their paragraph spacing |
-| CIViC | [#1574](https://github.com/griffithlab/civic-v2/pull/1574) | merged | table header select filters overflowed their column |
-| CIViC | [#1587](https://github.com/griffithlab/civic-v2/pull/1587) | merged | upgraded graphql-ruby from 2.2.17 to 2.6.15 |
-| CIViC | [#1588](https://github.com/griffithlab/civic-v2/pull/1588) | merged | aligned all `@angular` framework packages on 20.3.35 |
-| CIViC | [#1589](https://github.com/griffithlab/civic-v2/pull/1589) | merged | pinned third-party GitHub Actions to commit SHAs |
-| cBioPortal | [#12513](https://github.com/cBioPortal/cbioportal/pull/12513) | merged | `User.equals()` compared email and name by reference |
-| cBioPortal frontend | [#5834](https://github.com/cBioPortal/cbioportal-frontend/pull/5834) | merged | the "open in Jupyter" flow accepted a ready message from any window and posted the user's oncoprinter data with target `*` |
-| cBioPortal frontend | [#5836](https://github.com/cBioPortal/cbioportal-frontend/pull/5836) | open | the two-sided Fisher p-value changed when the two groups were swapped (now uses R's `fisher.test` tolerance) |
-| cBioPortal frontend | [#5835](https://github.com/cBioPortal/cbioportal-frontend/pull/5835) | open | removed dead GenomeSpace upload helpers that accepted messages from any origin |
-| cBioPortal | [#12533](https://github.com/cBioPortal/cbioportal/issues/12533) | issue | CIViC annotations never show for amplifications and deep deletions in the patient view CNA table |
-| GA4GH vrs-python | [#704](https://github.com/ga4gh/vrs-python/pull/704) | open | an allele's computed id changed after `ga4gh_enref`, because referenced objects were serialized by CURIE instead of digest |
-
 ### open source
 
-Each one a root-caused bug with a regression test.
+**31 merged PRs across 15 projects.**
 
-**merged**
-
-| project | PR | bug |
-|---|---|---|
-| go-vast-client (VAST Data) | [#99](https://github.com/vast-data/go-vast-client/pull/99), [#100](https://github.com/vast-data/go-vast-client/pull/100) | `KeyLocker` let two goroutines hold the same key, breaking the Terraform provider's locking around S3 policy attachments; status-code helpers panicked on wrapped API errors |
-| sentry-python | [#8302](https://github.com/getsentry/sentry-python/pull/8302) | whitespace around `=` in incoming W3C baggage made the SDK ignore the upstream `sample_rand`, breaking consistent trace sampling |
-| python-ulid | [#71](https://github.com/mdomke/python-ulid/pull/71) | `from_datetime` and `from_timestamp` could land one millisecond early |
-| influxdb-client-python | [#734](https://github.com/influxdata/influxdb-client-python/pull/734) | the DataFrame timestamp column was found with a substring check, so any field whose name was part of it was dropped as the timestamp |
-| pluggy (pytest) | [#844](https://github.com/pytest-dev/pluggy/pull/844) | a `staticmethod` hook implementation lost its first parameter when it was named `self` or `cls` |
-| prefect | [#23436](https://github.com/PrefectHQ/prefect/pull/23436) | `RRuleSchedule` RDATE and EXDATE values shifted timezone |
-| psycopg | [#1480](https://github.com/psycopg/psycopg/pull/1480), [#1524](https://github.com/psycopg/psycopg/pull/1524) | a negative zero merged client-side became `x--0.0`, which Postgres reads as a comment, silently dropping the rest of the query (such as a `WHERE` clause); a `host` starting with `@` (abstract Unix socket) was sent to DNS resolution |
-| locust | [#3584](https://github.com/locustio/locust/pull/3584), [#3593](https://github.com/locustio/locust/pull/3593) | `rest()` crashed on a non-string assert message, so the task died and the request was never reported; `--show-task-ratio` ignored the dispatcher's user distribution |
-| redis-py | [#4464](https://github.com/redis/redis-py/pull/4464) | `ssl_validate_ocsp=True` in a connection URL silently skipped OCSP validation |
-| watchdog | [#1403](https://github.com/gorakhargosh/watchdog/pull/1403), [#1419](https://github.com/gorakhargosh/watchdog/pull/1419) | `watchmedo generate-tricks-yaml` wrote YAML that `watchmedo tricks` could not load; a single string for `ignore_regexes` was compiled character by character |
-| fastmcp | [#5661](https://github.com/PrefectHQ/fastmcp/pull/5661) | resource templates with a literal query string could not be read (landed through maintainer PR [#6248](https://github.com/PrefectHQ/fastmcp/pull/6248)) |
-| behavex | [#249](https://github.com/hrcorval/behavex/pull/249), [#250](https://github.com/hrcorval/behavex/pull/250), [#251](https://github.com/hrcorval/behavex/pull/251), [#255](https://github.com/hrcorval/behavex/pull/255) | hook failures and a literal `]]>` in step text made CI report the wrong result; order tags matched case-sensitively (#255 ships in 4.6.9) |
-
-**open**
-
-| project | PR | bug |
-|---|---|---|
-| terraform-provider-vastdata (VAST Data) | [#36](https://github.com/vast-data/terraform-provider-vastdata/pull/36) | the provider plugin crashed on a wrapped API error in its retry and status-code checks |
-| vastdb_sdk (VAST Data) | [#77](https://github.com/vast-data/vastdb_sdk/pull/77), [#78](https://github.com/vast-data/vastdb_sdk/pull/78) | the buffered inserter lost insert errors raised during a timer flush; `select(limit_rows=0)` returned rows and mutated the caller's column list |
-| vast-exporter (VAST Data) | [#14](https://github.com/vast-data/vast-exporter/pull/14) | metric families were dropped by collection races and crashes |
-| vast-csi (VAST Data) | [#28](https://github.com/vast-data/vast-csi/pull/28) | `strip("tcp://")` also ate characters of the host, so `csi-controller` became `si-controller` |
-| vastpy (VAST Data) | [#26](https://github.com/vast-data/vastpy/pull/26) | the CLI printed multi-line table cells bottom to top |
-| pytest | [#15310](https://github.com/pytest-dev/pytest/pull/15310) | the mapping assertion diff crashed when `keys()` returned a list |
-| pytest-cov | [#772](https://github.com/pytest-dev/pytest-cov/pull/772) | `--cov-precision` was not passed to the markdown and html reports |
-| kombu | [#2818](https://github.com/celery/kombu/pull/2818) | the filesystem transport consumed messages out of publish order |
-| celery | [#10870](https://github.com/celery/celery/pull/10870) | `delay()` ignored positional-only parameters, rejecting valid calls and sending invalid ones to the worker |
-| celery | [#10891](https://github.com/celery/celery/pull/10891) | `crontab(minute='*/2-3')` silently ran every two minutes instead of raising |
-| airflow | [#74838](https://github.com/apache/airflow/pull/74838) | `BranchDateTimeOperator` took the wrong branch for Dags east of UTC |
-| starlette | [#3698](https://github.com/Kludex/starlette/pull/3698) | URL-encoded form fields decoded raw UTF-8 as latin-1 |
-| uvicorn | [#3219](https://github.com/Kludex/uvicorn/pull/3219) | chunked request trailers leaked into the scope headers under httptools |
-| locust | [#3597](https://github.com/locustio/locust/pull/3597) | in distributed runs the error report showed `response.failure()` messages as quoted reprs |
-| redis-py | [#4468](https://github.com/redis/redis-py/pull/4468) | `decode_responses=False` in a URL turned decoding on (reviewed, held for the next major release) |
-| docker-py | [#3458](https://github.com/docker/docker-py/pull/3458) | Dockerfile contents from outside the build context were sent in the query string |
-| apscheduler | [#1166](https://github.com/agronholm/apscheduler/pull/1166) | the SQLAlchemy store returned every job for an empty ID list |
-| allure-python | [#934](https://github.com/allure-framework/allure-python/pull/934) | a step title using a keyword-only default raised `KeyError` |
-| behave | [#1352](https://github.com/behave/behave/pull/1352) | `--tags` stripped `@` from inside tag names, so those tags could not be selected |
-| pytest-bdd | [#843](https://github.com/pytest-dev/pytest-bdd/pull/843) | `--generate-missing` reported defined background steps as missing |
-| minio-py | [#1574](https://github.com/minio/minio-py/pull/1574) | nanosecond `lastModified` values in PutObjectFanOut results failed to parse |
-| litellm | [#45854](https://github.com/BerriAI/litellm/pull/45854) | `trim_messages` changed its return shape depending on the code path |
-| llama_index | [#23460](https://github.com/run-llama/llama_index/pull/23460) | Anthropic prompt-cache markers on system prompts were dropped |
-| crewAI | [#8047](https://github.com/crewAIInc/crewAI/pull/8047) | valid tool arguments rejected by boolean schema bounds |
-| moto | [#10360](https://github.com/getmoto/moto/pull/10360) | EventBridge patterns skipped arrays of objects |
+| project | merged PRs |
+|---|---|
+| [CIViC (Griffith Lab)](https://github.com/griffithlab/civic-v2) | [#1573](https://github.com/griffithlab/civic-v2/pull/1573) [#1574](https://github.com/griffithlab/civic-v2/pull/1574) [#1575](https://github.com/griffithlab/civic-v2/pull/1575) [#1576](https://github.com/griffithlab/civic-v2/pull/1576) [#1585](https://github.com/griffithlab/civic-v2/pull/1585) [#1586](https://github.com/griffithlab/civic-v2/pull/1586) [#1587](https://github.com/griffithlab/civic-v2/pull/1587) [#1588](https://github.com/griffithlab/civic-v2/pull/1588) [#1589](https://github.com/griffithlab/civic-v2/pull/1589) [#1593](https://github.com/griffithlab/civic-v2/pull/1593) |
+| [BehaveX](https://github.com/hrcorval/behavex) | [#249](https://github.com/hrcorval/behavex/pull/249) [#250](https://github.com/hrcorval/behavex/pull/250) [#251](https://github.com/hrcorval/behavex/pull/251) [#255](https://github.com/hrcorval/behavex/pull/255) |
+| [go-vast-client (VAST Data)](https://github.com/vast-data/go-vast-client) | [#99](https://github.com/vast-data/go-vast-client/pull/99) [#100](https://github.com/vast-data/go-vast-client/pull/100) |
+| [psycopg](https://github.com/psycopg/psycopg) | [#1480](https://github.com/psycopg/psycopg/pull/1480) [#1524](https://github.com/psycopg/psycopg/pull/1524) |
+| [Locust](https://github.com/locustio/locust) | [#3584](https://github.com/locustio/locust/pull/3584) [#3593](https://github.com/locustio/locust/pull/3593) |
+| [watchdog](https://github.com/gorakhargosh/watchdog) | [#1403](https://github.com/gorakhargosh/watchdog/pull/1403) [#1419](https://github.com/gorakhargosh/watchdog/pull/1419) |
+| [sentry-python](https://github.com/getsentry/sentry-python) | [#8302](https://github.com/getsentry/sentry-python/pull/8302) |
+| [Prefect](https://github.com/PrefectHQ/prefect) | [#23436](https://github.com/PrefectHQ/prefect/pull/23436) |
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) | [#5661](https://github.com/PrefectHQ/fastmcp/pull/5661) |
+| [redis-py](https://github.com/redis/redis-py) | [#4464](https://github.com/redis/redis-py/pull/4464) |
+| [pluggy (pytest)](https://github.com/pytest-dev/pluggy) | [#844](https://github.com/pytest-dev/pluggy/pull/844) |
+| [cBioPortal](https://github.com/cBioPortal/cbioportal) | [#12513](https://github.com/cBioPortal/cbioportal/pull/12513) |
+| [cBioPortal frontend](https://github.com/cBioPortal/cbioportal-frontend) | [#5834](https://github.com/cBioPortal/cbioportal-frontend/pull/5834) |
+| [influxdb-client-python](https://github.com/influxdata/influxdb-client-python) | [#734](https://github.com/influxdata/influxdb-client-python/pull/734) |
+| [python-ulid](https://github.com/mdomke/python-ulid) | [#71](https://github.com/mdomke/python-ulid/pull/71) |
 
 ### github
 
