@@ -1,5 +1,5 @@
 <h1 align="center">Ariel Even</h1>
-<p align="center"><b>Backend engineer · infrastructure</b> · Unit 8200 veteran · B.Sc. Computer Science</p>
+<p align="center"><b>Backend engineer · infrastructure</b> · <a href="https://www.vastdata.com">VAST Data</a> · Unit 8200 veteran · B.Sc. Computer Science</p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/ariel-even-8a125041a"><img src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
@@ -8,7 +8,9 @@
 
 ### about
 
-Served in Unit 8200 building a large-scale virtualization-management platform end to end:
+Backend engineer at [VAST Data](https://www.vastdata.com) since December 2026.
+
+Before that, I served in Unit 8200 building a large-scale virtualization-management platform end to end:
 React frontend, Python and Go services on Kubernetes, REST and GraphQL APIs.
 I also built its test automation and quality infrastructure from zero.
 
